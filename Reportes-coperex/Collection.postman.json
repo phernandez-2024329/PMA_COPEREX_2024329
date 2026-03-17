@@ -1,0 +1,154 @@
+{
+	"info": {
+		"name": "COPEREX - Empresas Interfer",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:3006/coperex/api/v1"
+		},
+		{
+			"key": "adminToken",
+			"value": ""
+		},
+		{
+			"key": "companyId",
+			"value": ""
+		}
+	],
+	"item": [
+		{
+			"name": "Health",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3006/health",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "3006",
+					"path": ["health"]
+				}
+			}
+		},
+		{
+			"name": "Registrar empresa",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{adminToken}}"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"businessName\": \"Corporacion Ejemplo, S.A.\",\n  \"commercialName\": \"Ejemplo Interfer\",\n  \"taxId\": \"1234567-8\",\n  \"category\": \"Exportacion\",\n  \"impactLevel\": \"alto\",\n  \"yearsInMarket\": 12,\n  \"sector\": \"Alimentos\",\n  \"email\": \"contacto@ejemplo.com\",\n  \"phone\": \"5555-5555\",\n  \"contactName\": \"Maria Lopez\",\n  \"contactPosition\": \"Gerente Comercial\",\n  \"address\": \"Zona 10, Ciudad de Guatemala\",\n  \"municipality\": \"Guatemala\",\n  \"department\": \"Guatemala\",\n  \"boothInterest\": true,\n  \"notes\": \"Empresa interesada en ubicacion premium\"\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/companies",
+					"host": ["{{baseUrl}}"],
+					"path": ["companies"]
+				}
+			}
+		},
+		{
+			"name": "Listar empresas",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{adminToken}}"
+					}
+				],
+				"url": {
+					"raw": "{{baseUrl}}/companies?search=&category=&impactLevel=&minYears=&maxYears=&alphabetical=az&page=1&limit=10",
+					"host": ["{{baseUrl}}"],
+					"path": ["companies"],
+					"query": [
+						{ "key": "search", "value": "" },
+						{ "key": "category", "value": "" },
+						{ "key": "impactLevel", "value": "" },
+						{ "key": "minYears", "value": "" },
+						{ "key": "maxYears", "value": "" },
+						{ "key": "alphabetical", "value": "az" },
+						{ "key": "page", "value": "1" },
+						{ "key": "limit", "value": "10" }
+					]
+				}
+			}
+		},
+		{
+			"name": "Obtener empresa por id",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{adminToken}}"
+					}
+				],
+				"url": {
+					"raw": "{{baseUrl}}/companies/{{companyId}}",
+					"host": ["{{baseUrl}}"],
+					"path": ["companies", "{{companyId}}"]
+				}
+			}
+		},
+		{
+			"name": "Actualizar empresa",
+			"request": {
+				"method": "PATCH",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{adminToken}}"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"impactLevel\": \"medio\",\n  \"yearsInMarket\": 13,\n  \"notes\": \"Actualizacion desde panel administrativo\",\n  \"status\": \"activo\"\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/companies/{{companyId}}",
+					"host": ["{{baseUrl}}"],
+					"path": ["companies", "{{companyId}}"]
+				}
+			}
+		},
+		{
+			"name": "Exportar Excel",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{adminToken}}"
+					}
+				],
+				"url": {
+					"raw": "{{baseUrl}}/companies/export/excel?category=&impactLevel=&minYears=&maxYears=&alphabetical=az",
+					"host": ["{{baseUrl}}"],
+					"path": ["companies", "export", "excel"],
+					"query": [
+						{ "key": "category", "value": "" },
+						{ "key": "impactLevel", "value": "" },
+						{ "key": "minYears", "value": "" },
+						{ "key": "maxYears", "value": "" },
+						{ "key": "alphabetical", "value": "az" }
+					]
+				}
+			}
+		}
+	]
+}
